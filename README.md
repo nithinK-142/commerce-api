@@ -1,13 +1,14 @@
 # Commerce API
 
-Synthetic HTTP service for Sentinel observability testing.
+Synthetic commerce API for Sentinel observability testing.
 
 ## Run
 
-Requires Node.js 22.15+.
+Requires Node.js 22.15+ and pnpm.
 
 ```sh
-node src/server.js
+pnpm install
+pnpm dev
 ```
 
-API: `http://127.0.0.1:3001/health`
+API: `http://127.0.0.1:3001`

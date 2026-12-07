@@ -1,13 +1,10 @@
-export function handleRequest(request, response) {
-  const pathname = new URL(request.url, 'http://localhost').pathname
-  response.setHeader('content-type', 'application/json; charset=utf-8')
+import express from 'express'
 
-  if (request.method === 'GET' && pathname === '/health') {
-    response.writeHead(200)
-    response.end(JSON.stringify({ status: 'ok' }))
-    return
-  }
+const app = express()
+app.disable('x-powered-by')
+app.use(express.json({ limit: '512kb' }))
 
-  response.writeHead(404)
-  response.end(JSON.stringify({ error: 'Route not found.' }))
-}
+app.get('/health', (_req, res) => res.json({ status: 'ok' }))
+app.use((_req, res) => res.status(404).json({ error: 'Route not found.', code: 'ROUTE_NOT_FOUND' }))
+
+export default app
