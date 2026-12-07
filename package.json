@@ -1,0 +1,16 @@
+{
+  "name": "commerce-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Synthetic commerce API for Sentinel observability testing",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}
