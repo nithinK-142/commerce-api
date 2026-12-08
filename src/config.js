@@ -1,10 +1,23 @@
 import './env.js'
 
-const port = Number.parseInt(process.env.PORT || '3001', 10)
+function integer(name, fallback, minimum, maximum) {
+  const value = Number.parseInt(process.env[name] || '', 10)
+  if (!Number.isInteger(value)) return fallback
+  return Math.min(maximum, Math.max(minimum, value))
+}
+
+const schema = process.env.DB_SCHEMA || 'commerce_test'
+if (!/^[a-z_][a-z0-9_]{0,62}$/.test(schema) || !schema.startsWith('commerce_test')) {
+  throw new Error('DB_SCHEMA must start with commerce_test.')
+}
 
 const config = {
   nodeEnv: process.env.NODE_ENV || 'development',
-  port: Number.isInteger(port) && port > 0 && port <= 65535 ? port : 3001,
+  port: integer('PORT', 3001, 1, 65535),
+  databaseURL: process.env.DATABASE_URL || '',
+  databaseSchema: schema,
+  databasePoolMax: integer('DB_POOL_MAX', 8, 1, 20),
+  databaseQueryTimeoutMs: integer('DB_QUERY_TIMEOUT_MS', 15000, 1000, 120000),
 }
 
 export default config
