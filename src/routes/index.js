@@ -6,6 +6,7 @@ import orders from './orders.js'
 import payments from './payments.js'
 import shipments from './shipments.js'
 import inventory from './inventory.js'
+import webhooks from './webhooks.js'
 
 export function registerRoutes(app) {
   app.use(
@@ -17,5 +18,6 @@ export function registerRoutes(app) {
     payments,
     shipments,
     inventory,
+    webhooks,
   )
 }
