@@ -5,6 +5,7 @@ import carts from './carts.js'
 import orders from './orders.js'
 import payments from './payments.js'
 import shipments from './shipments.js'
+import inventory from './inventory.js'
 
 export function registerRoutes(app) {
   app.use(
@@ -15,5 +16,6 @@ export function registerRoutes(app) {
     orders,
     payments,
     shipments,
+    inventory,
   )
 }
