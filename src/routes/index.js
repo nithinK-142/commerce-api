@@ -8,6 +8,7 @@ import shipments from './shipments.js'
 import inventory from './inventory.js'
 import reports from './reports.js'
 import webhooks from './webhooks.js'
+import simulation from './simulation.js'
 
 export function registerRoutes(app) {
   app.use(
@@ -21,5 +22,6 @@ export function registerRoutes(app) {
     inventory,
     reports,
     webhooks,
+    simulation,
   )
 }

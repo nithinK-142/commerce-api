@@ -18,6 +18,7 @@ const config = {
   databaseSchema: schema,
   databasePoolMax: integer('DB_POOL_MAX', 8, 1, 20),
   databaseQueryTimeoutMs: integer('DB_QUERY_TIMEOUT_MS', 15000, 1000, 120000),
+  simulationToken: process.env.SIMULATION_TOKEN || 'local-simulation-token',
 }
 
 export default config
