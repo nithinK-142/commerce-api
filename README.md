@@ -11,6 +11,7 @@ cp .env.example .env
 # Set DATABASE_URL to a dedicated test database.
 pnpm install
 pnpm db:migrate
+pnpm db:seed
 pnpm dev
 ```
 
