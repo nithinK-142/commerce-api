@@ -25,6 +25,10 @@ const config = {
   seedProducts: integer('SEED_PRODUCTS', 0, 0, 25000),
   seedOrders: integer('SEED_ORDERS', 0, 0, 500000),
   seedReviewsPerProduct: integer('SEED_REVIEWS_PER_PRODUCT', 3, 1, 10),
+  otlpEndpoint: (process.env.OTLP_ENDPOINT || 'http://127.0.0.1:4318').replace(/\/$/, ''),
+  otlpToken: process.env.SENTINEL_OTLP_TOKEN || '',
+  serviceName: process.env.OTEL_SERVICE_NAME || 'commerce-api',
+  environment: process.env.DEPLOYMENT_ENVIRONMENT || 'development',
 }
 
 export default config

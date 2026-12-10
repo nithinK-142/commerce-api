@@ -1,3 +1,5 @@
+import { trace } from '@opentelemetry/api'
+
 export function traceID() {
-  return null
+  return trace.getActiveSpan()?.spanContext().traceId || null
 }
