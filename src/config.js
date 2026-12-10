@@ -19,6 +19,12 @@ const config = {
   databasePoolMax: integer('DB_POOL_MAX', 8, 1, 20),
   databaseQueryTimeoutMs: integer('DB_QUERY_TIMEOUT_MS', 15000, 1000, 120000),
   simulationToken: process.env.SIMULATION_TOKEN || 'local-simulation-token',
+  seedProfile: process.env.SEED_PROFILE || 'standard',
+  seed: integer('SEED', 20261209, 1, 2147483647),
+  seedCustomers: integer('SEED_CUSTOMERS', 0, 0, 100000),
+  seedProducts: integer('SEED_PRODUCTS', 0, 0, 25000),
+  seedOrders: integer('SEED_ORDERS', 0, 0, 500000),
+  seedReviewsPerProduct: integer('SEED_REVIEWS_PER_PRODUCT', 3, 1, 10),
 }
 
 export default config
