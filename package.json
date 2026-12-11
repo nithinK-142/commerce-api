@@ -17,7 +17,8 @@
     "db:stats": "node scripts/stats.js",
     "test": "pnpm test:unit && pnpm test:api",
     "test:unit": "node --test --test-concurrency=1 tests/server.test.js tests/unit/*.test.js",
-    "test:api": "node --test --test-concurrency=1 tests/api/*.test.js"
+    "test:api": "node --test --test-concurrency=1 tests/api/*.test.js",
+    "load": "node tests/load/run.js normal"
   },
   "dependencies": {
     "@faker-js/faker": "^10.6.0",
