@@ -207,6 +207,12 @@ importers:
       '@opentelemetry/api':
         specifier: ^1.10.0
         version: 1.10.0
+      '@opentelemetry/api-logs':
+        specifier: 0.221.0
+        version: 0.221.0
+      '@opentelemetry/exporter-logs-otlp-http':
+        specifier: ^0.302.0
+        version: 0.302.0(@opentelemetry/api@1.10.0)
       '@opentelemetry/exporter-metrics-otlp-http':
         specifier: ^0.302.0
         version: 0.302.0(@opentelemetry/api@1.10.0)
@@ -222,6 +228,9 @@ importers:
       '@opentelemetry/instrumentation-pg':
         specifier: ^0.79.1
         version: 0.79.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-logs':
+        specifier: ^3.1.2
+        version: 3.1.2(@opentelemetry/api@1.10.0)
       '@opentelemetry/sdk-metrics':
         specifier: ^3.1.1
         version: 3.1.2(@opentelemetry/api@1.10.0)
@@ -258,6 +267,11 @@ packages:
   '@opentelemetry/api-config@0.302.0':
     resolution:
       integrity: sha512-IJboc3K8crc3KMNmDA4Q3G1KYsVwWU9qma+RjEORA8o0KQ17DnC6ARilFBEFEY+ur4IG6cFqJ5YgTkDRWgw85Q==
+    engines:
+      node: '>=8.0.0'
+  '@opentelemetry/api-logs@0.221.0':
+    resolution:
+      integrity: sha512-OlanaW1vv7ufTqQ3/fPLI4arGt5ZoM+P8abOMki6uEYnpRazepSWDwDnnw+la7kE26SHVC18//SMccrDvLKOXQ==
     engines:
       node: '>=8.0.0'
   '@opentelemetry/api@1.10.0':
@@ -1016,6 +1030,9 @@ snapshots:
       yargs: 17.7.3
   '@js-sdsl/ordered-map@4.4.2': {}
   '@opentelemetry/api-config@0.302.0': {}
+  '@opentelemetry/api-logs@0.221.0':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
   '@opentelemetry/api@1.10.0': {}
   '@opentelemetry/context-async-hooks@3.1.2(@opentelemetry/api@1.10.0)':
     dependencies:
