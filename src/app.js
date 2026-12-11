@@ -3,12 +3,14 @@ import config from './config.js'
 import { httpError, methodNotAllowed } from './lib/http.js'
 import { allowedMethods } from './routes/methods.js'
 import { registerRoutes } from './routes/index.js'
+import { requestMetrics } from './middleware/request-metrics.js'
 import { errorHandler, notFound } from './middleware/error-handler.js'
 
 const app = express()
 const apiPath = /^\/(?:api(?:\/.*)?|health)$/
 
 app.disable('x-powered-by')
+app.use(requestMetrics)
 app.use(express.json({ limit: '512kb' }))
 app.use((req, _res, next) => {
   const hasBody = Number(req.headers['content-length'] || 0) > 0 || Boolean(req.headers['transfer-encoding'])
