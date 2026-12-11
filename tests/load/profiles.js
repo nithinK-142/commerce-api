@@ -11,4 +11,5 @@ export const routes = [
 
 export const profiles = {
   normal: { durationMs: 30_000, concurrency: 8, requestTimeoutMs: 5_000, retryDelayMs: 100, maxConsecutiveErrors: 5 },
+  stress: { durationMs: 45_000, concurrency: 24, requestTimeoutMs: 5_000, retryDelayMs: 100, maxConsecutiveErrors: 5 },
 }
